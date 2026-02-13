@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartCare Plus Hospital - Token Booking</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0d6efd, #20c997);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            border-radius: 20px;
+        }
+
+        .hospital-title {
+            font-weight: bold;
+            color: #0d6efd;
+        }
+
+        .btn-primary {
+            border-radius: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg p-4">
+
+                <div class="text-center mb-4">
+                    <h3 class="hospital-title">
+                        <i class="bi bi-hospital-fill"></i>
+                        SmartCare Plus Hospital
+                    </h3>
+                    <p class="text-muted">
+                        <i class="bi bi-ticket-perforated-fill"></i>
+                        Book Your Token
+                    </p>
+                </div>
+
+                <form action="/submit" method="POST">
+
+                    <!-- Name -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-person-fill"></i> Full Name
+                        </label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-envelope-fill"></i> Email Address
+                        </label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+
+                    <!-- Department -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-building-fill"></i> Select Department
+                        </label>
+                        <select name="department" class="form-select" required>
+                            <option value="">-- Select Department --</option>
+                            <option value="General Medicine">🩺 General Medicine</option>
+                            <option value="Cardiology">❤️ Cardiology</option>
+                            <option value="Orthopedics">🦴 Orthopedics</option>
+                            <option value="Dermatology">🌿 Dermatology</option>
+                            <option value="Pediatrics">👶 Pediatrics</option>
+                        </select>
+                    </div>
+
+                    <!-- Priority -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-exclamation-triangle-fill"></i> Select Priority
+                        </label>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="priority" value="3" checked>
+                            <label class="form-check-label">
+                                <i class="bi bi-person"></i> Normal
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio"
+                                   name="priority" value="1">
+                            <label class="form-check-label text-danger">
+                                <i class="bi bi-lightning-fill"></i> Emergency
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle-fill"></i>
+                            Generate Token
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
